@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll Animation</title>
+    <style>
+      *,
+      ::before,
+      ::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+        background: #636e72;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+      }
+      h1 {
+        color: rgb(226, 226, 226);
+        text-transform: uppercase;
+      }
+      .box h2 {
+        font-family: basedone;
+        font-size: 45px;
+        text-shadow: 2px 2px 3px #000;
+      }
+      .box {
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 400px;
+        background: #000;
+        height: 200px;
+        margin: 10px;
+        border-radius: 20px;
+        box-sizing: 2px 4px 5px rgba(0, 0, 0, 0.3);
+        transform: translateX(400%);
+        transition: transform 0.3s ease;
+      }
+      .box:nth-of-type(even) {
+        transform: translateX(-400%);
+      }
+      .box.show {
+        transform: translateX(0);
+      }
+
+      .box:nth-child(2) {
+        background: yellow;
+      }
+      .box:nth-child(3) {
+        background: blue;
+      }
+      .box:nth-child(4) {
+        background: red;
+      }
+      .box:nth-child(5) {
+        background: rgb(134, 241, 143);
+      }
+      .box:nth-child(6) {
+        background: purple;
+      }
+      .box:nth-child(7) {
+        background: orange;
+      }
+      .box:nth-child(8) {
+        background: rgb(2, 103, 170);
+      }
+      .box:nth-child(9) {
+        background: linear-gradient(#000, #01212c, #f1f1f1);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scroll to see</h1>
+
+    <div class="box blue show">
+      <h2>Content</h2>
+    </div>
+    <div class="box red">
+      <h2>Content</h2>
+    </div>
+    <div class="box yellow">
+      <h2>Content</h2>
+    </div>
+    <div class="box green">
+      <h2>Content</h2>
+    </div>
+    <div class="box blue">
+      <h2>Content</h2>
+    </div>
+    <div class="box red">
+      <h2>Content</h2>
+    </div>
+    <div class="box yellow">
+      <h2>Content</h2>
+    </div>
+    <div class="box green">
+      <h2>Content</h2>
+    </div>
+    <script>
+      const boxes = document.querySelectorAll(".box");
+      const observer = new IntersectionObserver(handleIntersect, {
+        rootMargin: "-40% 20px",
+        threshold: 0.5,
+      });
+
+      function handleIntersect(entries) {
+        console.log(entries);
+        entries.forEach((entrie) => {
+          if (!entrie.isIntersecting) {
+            entrie.target.classList.add("show");
+          }
+        });
+      }
+      window.addEventListener("scroll", () => {
+        boxes.forEach((box) => observer.observe(box));
+      });
+      /*function checkBoxes() {
+        let triggerBottom = window.innerHeight / (5 * 4);
+        boxes.forEach((box) => {
+          boxTop = box.getBoundingClientRect().top;
+          if (boxTop < 400) {
+            box.classList.add("show");
+          } else {
+            box.classList.remove("show");
+          }
+        });
+      }*/
+    </script>
+  </body>
+</html>

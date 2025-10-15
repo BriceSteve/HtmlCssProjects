@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #container {
+        background: rgb(175, 166, 166);
+      }
+      #img,
+      #reflect {
+        width: 200px;
+        height: 300px;
+        border-radius: 11px;
+        -webkit-box-reflect: 10px 10px blue;
+        border-bottom: 0.3px solid #f39999;
+        cursor: pointer;
+      }
+      #reflect {
+        transform: rotate(-180deg);
+        opacity: 0.5;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5));
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="img"><img src="image/narutob.jpg" alt="" /></div>
+      <div id="reflect"><img src="image/narutob.jpg" alt="" /></div>
+    </div>
+    <script>
+      const container = document.querySelector("#container");
+      document.body.addEventListener("click", move);
+
+      function move() {
+        let angle = 0,
+          i = 1;
+        setInterval(() => {
+          container.style.transform = `perspective(1000px) rotateX(${angle}deg)`;
+          console.log(angle);
+          angle++;
+          if (angle > 360) angle = 0;
+        }, 20);
+      }
+      /* 
+       la logique de ce code est que l'on creer une fonction recursive qui se charge de faire tourner une image et son reflet chaque 20 seconde (dans le sens horaire).Ainsi au fur et a mesure que la fonction s'execute, l'angle augmente aussi:
+      */
+    </script>
+  </body>
+</html>

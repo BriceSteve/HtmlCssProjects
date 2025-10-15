@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tso.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>
+            <span class="firstText">je suis</span> 
+            <span class="secondText">pourquoi</span>
+        </h1>
+    </div>
+    <script>
+        const title = document.querySelector('h1');
+        const secondText = document.querySelector('.secondText');
+        function poggle() {
+            setTimeout(() => {
+                secondText.textContent = "Developpeur"
+            }, 0)
+            setTimeout(() => {
+                secondText.textContent = "Footballeur"
+            }, 8000)
+            setTimeout(() => {
+                secondText.textContent = "entrepreneur"
+            },16000)
+            
+             setTimeout(poggle, 24000)
+        }
+        
+         poggle();
+    </script>
+</body>
+
+</html>

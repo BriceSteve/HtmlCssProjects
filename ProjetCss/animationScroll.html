@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *,
+      ::before,
+      ::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+      }
+      h1 {
+        font-size: clamp(30px, 8vw, 80px);
+        text-align: center;
+        padding: calc(30px + 1vmin) 10px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto; /* pour centrer sur x */
+      }
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-auto-rows: 150px; /* pour definir la taille des rangers qui serons implicitement creer */
+        gap: 10px;
+      }
+      .card {
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(51, 51, 51, 0.234);
+        transform: translateY(-10px);
+        opacity: 0;
+        animation: fade-in 0.4s ease-out forwards;
+      }
+      .card h2 {
+        font-size: 20px;
+      }
+      @keyframes fade-in {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Le scroll infini</h1>
+    <div class="container">
+      <div class="grid-container">
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+        <div class="card">
+          <h2>Lorem ipsum dolor sit amet.</h2>
+        </div>
+      </div>
+    </div>
+    <script>
+      const constainer = document.querySelector(".grid-container");
+      window.addEventListener("scroll", () => {
+        const { scrollTop, scrollHeight, clientHeight } =
+          document.documentElement;
+        if (scrollTop + clientHeight == scrollHeight) {
+            addArticles(10)
+        }
+      });
+
+       const addArticles = index => {
+         for (let i = 0; i < index; i++) {
+            const item = document.createElement('div')
+            item.innerHTML = `<h2>Lorem ipsum dolor sit amet</h2>`
+            item.classList.add('card')
+            constainer.append(item)
+         }
+       }
+    </script>
+  </body>
+</html>

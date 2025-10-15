@@ -1,0 +1,70 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+}
+
+/*.card {
+  width: 250px;
+  height: 250px;
+  border-radius: 18px;
+  text-align: center;
+  align-content: center;
+  font-size: 130px;
+  color: #fff;
+  font-weight: 800;
+  background: #0b72cc;
+  -webkit-text-stroke: 3px #b91818;
+  transition: 0.3s;
+}
+
+.card:hover {
+  box-shadow: 20px 10px 0 rgb(197, 198, 189), 45px 25px 0 rgb(220, 10, 157),
+    60px 40px 0 rgb(140, 103, 2), 65px 45px 3px rgba(58, 30, 4, 0.913);
+  transform: translate(-20px, -20px);
+}
+  */
+
+.box {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+}
+
+.box span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f1f1f1;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(240px);
+  -webkit-box-reflect: below 0px
+    linear-gradient(transparent, transparent, #0002);
+}
+
+.box span img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.box span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+}

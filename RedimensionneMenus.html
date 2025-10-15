@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: sans-serif;
+        color: rgba(0, 0, 0, 0.6);
+        --sidebar: 300px;
+      }
+      .layout {
+        --sidebarClamped: clamp(300px, var(--sidebar), 50vw);
+        height: 100%;
+        display: grid;
+        grid-template-columns: var(--sidebarClamped) 1fr;
+      }
+      .logo {
+        color: #fff;
+        font-size: 30px;
+        font-weight: bolder;
+        text-align: center;
+        margin: 1rem 0;
+      }
+
+      .sidebar {
+        position: relative;
+        background: rgb(36, 99, 57);
+        box-shadow: inset -2px 0 20px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar a {
+        display: flex;
+        gap: 0.5em;
+        align-items: center;
+        color: #fff;
+        padding: 1em 0.5em;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .sidebar a:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .main {
+        padding: 20px;
+      }
+
+      .resizer {
+        position: absolute;
+        top: 0;
+        right: -5px;
+        height: 100%;
+        width: 10px;
+        cursor: ew-resize;
+        background: crimson;
+        touch-action: none;
+      }
+      .resizer:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: coral;
+        width: 100%;
+        height: 100%;
+        transform: scale(0);
+        opacity: 0;
+        transition: 0.3s;
+      }
+      .resizer:hover::after {
+        transform: scaleX(0.2);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">My Logo</div>
+        <nav>
+          <a href="#">Accueil</a>
+          <a href="#">Blog</a>
+          <a href="#">Comptes</a>
+          <a href="#">Reglages</a>
+        </nav>
+        <div class="resizer"></div>
+      </aside>
+      <main class="main">
+        <h1>Titre de premier niveau</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
+          incidunt qui labore eius odio ea, magni impedit iusto aperiam
+          accusantium?
+        </p>
+        <p>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Recusandae
+          voluptates ex at eaque, asperiores magni voluptatum vel deserunt.
+          Sapiente.
+        </p>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo
+          esse molestiae debitis maxime praesentium neque consequatur harum
+          autem nihil, delectus veritatis?
+        </p>
+      </main>
+    </div>
+    <script>
+      const SIDEBAR_WITH = "SideBarWidth";
+      /**
+   * Transform the element into a resizer handler
+   *
+   * @param {HTMLElement} element
+   * @param {Function} cb Callback called on fresize with offsetX parameter
+    
+**/
+
+      /* ici nous utilisont les pointers Event qui fonctionne quelques soit le dispositif de pointage qui est utiliser. */
+      function resizer(element, cb) {
+        element.addEventListener("pointerdown", onPointerDown);
+
+        function onPointerDown(e) {
+          e.preventDefault();
+          document.addEventListener("pointermove", onPointerMove);
+          document.addEventListener("pointerup", onPointerUp, { once: true });
+        }
+
+        function onPointerMove(e) {
+          e.preventDefault();
+          cb(e.pageX);
+        }
+
+        function onPointerUp(e) {
+          document.removeEventListener("pointermove", onPointerMove);
+        }
+      }
+      const resizero = document.querySelector(".resizer");
+
+      resizer(resizero, (x) => {
+        const SideBarWidth = x + "px";
+        sessionStorage.setItem(SIDEBAR_WITH, SideBarWidth);
+        document.body.style.setProperty("--sidebar", SideBarWidth);
+      });
+
+      const SideBarWidth = sessionStorage.getItem(SIDEBAR_WITH);
+      if (SideBarWidth !== null) {
+        document.body.style.setProperty("--sidebar", SideBarWidth);
+      }
+
+      // des que l'utilisateur clique on agrandit la largeur selon le nombre de pixel qu'on a parcouru depuis le clique en utilisant le evenListener sur le document
+    </script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgb(9, 10, 9);
+      }
+      .container {
+        position: relative;
+        background: greenyellow;
+        height: 260px;
+        width: 400px;
+        border: 12px solid #fff;
+        border-radius: 5px;
+        transition: 3s;
+        overflow: hidden;
+      }
+
+      button.btn {
+        padding: 7px 18px;
+        font-size: 20px;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        background: blue;
+        border-radius: 16px;
+        transition: 0.3s;
+        z-index: 1000;
+      }
+      button.btn:active {
+        transform: scale(0.9);
+      }
+      .carousel-img .img-container {
+        width: 400px;
+        height: 260px;
+        border: 10px solid #fff;
+        border-radius: 5px;
+      }
+      .carousel-img {
+        position: absolute;
+        display: flex;
+        background: yellow;
+        top: 0;
+        transition: 1s;
+      }
+      .carousel-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="carousel-img">
+        <div class="img-container">
+          <img src="image/imageBoruto.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/bgFree.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/fleur1.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/nartutoTeam.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-prev">-</button>
+    <button class="btn btn-next">+</button>
+    <script>
+    const container = document.querySelector(".container");
+      const carouselImg = container.querySelector(".carousel-img");
+      const btnNext = document.querySelector("button.btn-next");
+      const btnPrev = document.querySelector("button.btn-prev");
+
+      function move() {
+      }
+      //   btnNext.addEventListener("click", () => {
+      //     clearInterval(id);
+      //     move();
+      //   });
+      //   btnPrev.addEventListener("click", () => {
+      //     clearInterval(id);
+      //     back();
+      //   });
+
+      //   let i = 0;
+      //   function move() {
+      //     i = i == 3 ? 0 : i + 1;
+      //     console.log("moi", i);
+      //     carouselImg.style.transform = `translateX(${i * -400}px)`;
+      //   }
+
+      //   function back() {
+      //     i = i == 0 ? 3 : i - 1;
+      //     carouselImg.style.transform = `translateX(${i * -400}px)`;
+      //   }
+
+      //   function moving() {
+      //     const id = setInterval(move, 2000);
+      //     return id;
+      //   }
+      //   let id = moving();
+    </script>
+  </body>
+</html>

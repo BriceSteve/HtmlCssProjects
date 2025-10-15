@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="slider3.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="gallery-wrap">
+        <button type="button" class="backBtn">-</button>
+        <div class="gallery">
+            <div>
+                <span><img src="image/images (11).jpg" alt=""></span>
+                <span><img src="image/images (10).jpg" alt=""></span>
+                <span><img src="image/images (5).jpg" alt=""></span>
+            </div>
+
+            <div>
+                <span><img src="image/images (11).jpg" alt=""></span>
+                <span><img src="image/images (10).jpg" alt=""></span>
+                <span><img src="image/images (5).jpg" alt=""></span>
+            </div>
+        </div>
+        <button type="button" class="nextBtn">+</button>
+
+    </div>
+
+    <script>
+        const scrollContainer = document.querySelector(".gallery");
+        const backBtn = document.querySelector('.backBtn');
+        const nextBtn = document.querySelector('.nextBtn');
+        scrollContainer.addEventListener("wheel", (e) => {
+            e.preventDefault()
+            scrollContainer.scrollLeft += e.deltaY
+        });
+        nextBtn.addEventListener("click", () => {
+            scrollContainer.style.scrollBehavior = "smooth"
+            scrollContainer.scrollLeft += 900
+        })
+
+        backBtn.addEventListener("click", () => {
+            scrollContainer.style.scrollBehavior = "smooth"
+            scrollContainer.scrollLeft -= 900
+        })
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="five.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container-tab">
+        <div class="container-button">
+            <button class="btn btn1 current">one</button>
+            <button class="btn btn2">two</button>
+            <button class="btn btn3">three</button>
+        </div>
+        <div class="box-contain">
+            <div class="box active">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Dolor, cumque similique id
+                repellat quae recusandae sapiente provident tempora?Lorem ipsum dolor sit amet consectetur adipisicing
+                elit. Ratione, ad!</div>
+            <div class="box ">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsam dolorum laborum itaque
+                saepe veniam eum accusantium. Ea, ipsa.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos, nesciunt.
+            </div>
+            <div class="box ">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sint esse enim neque! Quibusdam
+                tempore rerum provident officia eveniet? Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Commodi, sapiente!</div>
+        </div>
+    </div>
+    <script>
+        const btns = [...document.querySelectorAll('button')];
+        console.log(btns);
+        const containBox = document.querySelector('.contain-box')
+        const boxes = [...document.querySelectorAll('.box')];
+        console.log(boxes);
+        btns.forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                btn.classList.add("current")
+                boxes[index].classList.add("active");
+
+                for (let i = 0; i < boxes.length; i++) {
+                    if (i != index) {
+                        boxes[i].classList.remove("active")
+                        btns[i].classList.remove("current")
+                    }
+                }
+
+            })
+
+        })
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

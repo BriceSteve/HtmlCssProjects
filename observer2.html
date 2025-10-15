@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      ::before,
+      ::after,
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+        padding: 2.5vw 5vw;
+        background: #222;
+      }
+      h1 {
+        font-size: clamp(40px, 7vw, 90px);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        text-transform: uppercase;
+        justify-content: center;
+        align-items: center;
+      }
+
+      h1 span:nth-child(1) {
+        font-weight: 700;
+      }
+      h1 span:nth-child(2) {
+        font-weight: 100;
+      }
+      .line {
+        width: 1px;
+        margin: calc(2vw + 10px) auto;
+        background: #f1f1f1;
+        height: clamp(125px, 10vw, 250px);
+      }
+      .image-container {
+        display: grid;
+        max-width: 500px;
+        margin: 0 auto;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        text-decoration-thickness: opacity 0.2s ease-in-out;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <span>YOUR STYLE,</span>
+      <span>OUR WORK</span>
+    </h1>
+    <div class="line"></div>
+    <div class="image-container">
+      <img src="image/nartutoTeam.jpg" alt="" />
+      <img src="image/image7.jpg" alt="" />
+      <img src="image/imageBoruto.jpg" alt="" />
+      <img src="image/image8.jpg" alt="" />
+      <img src="image/image7.jpg" alt="" />
+      <img src="image/imageBoruto.jpg" alt="" />
+      <img src="image/nartutoTeam.jpg" alt="" />
+      <img src="image/image8.jpg" alt="" />
+    </div>
+    <script>
+      const images = document.querySelectorAll(".image-container img");
+
+  // les Options pour l'observation
+      let options = {
+        root: null,
+        rootMargin: "-10% 0px",
+        threshold: 0.3
+      };
+
+    // la fonction a appeler lorsque l'on observe un element
+      function handleIntersect(entries) {
+        console.log(entries);
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = 1
+                
+            }
+        })
+        
+      }
+
+      // creation de l'objet d'intersection pour intercecter nos entrees ayant pour parametre la fonction a apeller et l'option d'intersection
+      const observer = new IntersectionObserver(handleIntersect, options);
+
+      images.forEach((image) => {
+        observer.observe(image);
+      });
+    </script>
+  </body>
+</html>

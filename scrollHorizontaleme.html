@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 400vh;
+      }
+      .container {
+        position: fixed;
+        display: flex;
+        width: 500%; /* Cause we've got five boxes to fill*/
+        height: 100vh;
+        transition: 0.3s ease-out;
+      }
+      section {
+        position: relative;
+        width: 100vh;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 4em;
+        font-family: bansat;
+      }
+
+      section:nth-child(1) {
+        background: green;
+      }
+      section:nth-child(2) {
+        background: blue;
+      }
+      section:nth-child(3) {
+        background: yellowgreen;
+      }
+      section:nth-child(4) {
+        background: crimson;
+      }
+      section:nth-child(5) {
+        background: rgb(6, 181, 160);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="section1">Section one</section>
+      <section class="section2">section two</section>
+      <section class="section3">Section three</section>
+      <section class="section4">Section four</section>
+      <section class="section5">Section five</section>
+    </div>
+    <script>
+      window.addEventListener("scroll", () => {
+        let scrollY = window.scrollY;
+        const { scrollHeight, scrollTop, clientHeight } =
+          document.documentElement;
+        console.log(scrollHeight, scrollTop, clientHeight);
+
+        const totalheight = scrollHeight - clientHeight; //est la partie non Visible de l'ecran
+        const percentScrolled = (scrollY / totalheight) * 100;
+        console.log(totalheight);
+        let translateX = (percentScrolled / 5) * -5
+        document.querySelector('.container').style.transform = `translateX(${translateX}%)`
+      });
+    </script>
+  </body>
+</html>

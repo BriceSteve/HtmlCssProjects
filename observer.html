@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            height: 1000px;
+        }
+        button{
+            transition: 3s;
+        }
+        button.active{
+            background: blue;
+            color: beige;
+            transform: scale(1.2);
+            transition: 3s;
+
+        }
+    </style>
+</head>
+<body>
+    <div></div>
+    <button class="btn1">Bonjour</button>
+    <div></div>
+    <button class="btn2">Bonjour2</button>
+    <div></div>
+    <script>
+        // les intersection observer permet de faire des animation au scroll de nos element html et css3
+       const observer = new IntersectionObserver((entries) => {
+         for(const entry of entries){
+            if(entry.isIntersecting){
+             entry.target.animate([
+                {transform:'translateX(-10px)', opacity:0},
+                {transform:'translateX(0)', opacity:1}
+
+             ],{duration:700})
+            }
+            
+         }
+       })
+       observer.observe(document.querySelector('.btn1'))
+       observer.observe(document.querySelector('.btn2'))
+    </script>
+</body>
+</html>

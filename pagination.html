@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #f1f1f1;
+      }
+      nav {
+        background: #333;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60px;
+        gap: 30px;
+        position: fixed;
+        width: 100vw;
+      }
+      nav a {
+        display: inline-block;
+        font-size: 20px;
+        color: #f1f1f1;
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: rgb(69, 241, 12);
+      }
+      a.active {
+        color: aqua;
+      }
+      .pagContent {
+        position: fixed;
+        inset: 50% 37%;
+        width: 300px;
+        height: 40px;
+        background: #324486;
+        border-radius: 6px;
+      }
+      .pagContent ul {
+        width: 100%;
+        height: 100%;
+        list-style-type: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border: 1px solid yellow;
+      }
+      ul li {
+        text-align: center;
+        padding: 10px 0;
+        font-size: 16px;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      ul li:not(li:nth-child(3)) {
+        border-right: 2px solid rgb(198, 215, 11);
+      }
+      ul li:hover {
+        background: #141498;
+      }
+      section {
+        width: 100%;
+        height: 100vh;
+        border-bottom: 3px solid greenyellow;
+      }
+      section#one {
+        background: linear-gradient(#f1f11f, #337, red, green);
+      }
+      section#two {
+        background: linear-gradient(
+          #aaaa8c,
+          rgb(179, 13, 140),
+          rgb(153, 78, 3),
+          rgb(0, 4, 128)
+        );
+      }
+      section#three {
+        background: linear-gradient(
+          #f4f465,
+          rgb(222, 150, 205),
+          rgb(17, 13, 10),
+          rgb(11, 128, 0)
+        );
+      }
+      .btns {
+        position: fixed;
+        top: 41%;
+        left: 50%;
+        display: flex;
+        gap: 17px;
+      }
+      button {
+        padding: 10px 20px;
+        cursor: pointer;
+        background: #0b015b;
+        color: #fff;
+        outline: 0;
+        border: 0;
+        font-size: 20px;
+        border-radius: 16px;
+      }
+
+      button:hover {
+        background: #9baff1;
+        color: #0b015b;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#one" class="active">Premier</a>
+      <a href="#two">Deuxieme</a>
+      <a href="#three">Troisieme</a>
+    </nav>
+    <section id="one"></section>
+    <section id="two"></section>
+    <section id="three"></section>
+    <div class="btns">
+      <button class="btn">Precedent</button>
+      <button class="btn">Suivant</button>
+    </div>
+    <div class="pagContent">
+      <ul>
+        <li class="active">1</li>
+        <li>2</li>
+        <li>3</li>
+      </ul>
+    </div>
+    <script>
+      const links = [...document.querySelectorAll("nav a")];
+      const paginators = [...document.querySelectorAll(".pagContent ul li")];
+      const btns = [...document.querySelectorAll(".btns button")];
+      let i = 0;
+      const linksContent = [];
+      links.forEach((link) => linksContent.push(link.getAttribute("href")));
+      console.log(linksContent);
+      function changeLocation(locate) {
+        window.location.href = `http://127.0.0.1:5501/pagination.html${locate}`;
+      }
+
+      // du code propre et tres sain a mon gout
+      function move(e) {
+        const indexToRemove = links.findIndex((link) =>
+          link.classList.contains("active")
+        );
+        links[indexToRemove].classList.remove("active");
+        const indexToShow = paginators.indexOf(e.target);
+        links[indexToShow].classList.add("active");
+        // window.location.href = `http://127.0.0.1:5501/pagination.html${linksContent[indexToShow]}`;
+        changeLocation(linksContent[indexToShow]);
+      }
+      function next() {
+        let indexToRemove = links.findIndex((link) =>
+          link.classList.contains("active")
+        );
+        links[indexToRemove].classList.remove("active");
+        i++;
+        if (i < links.length) {
+          links[i].classList.add("active");
+          changeLocation(linksContent[i]);
+          return;
+        }
+        i = 0;
+        links[i].classList.add("active");
+        changeLocation(linksContent[i]);
+        return;
+      }
+      console.log(window.location.href);
+      paginators.forEach((pag) => pag.addEventListener("click", move));
+
+      // btns[0].addEventListener("click", prev);
+      btns[1].addEventListener("click", next);
+    </script>
+  </body>
+</html>

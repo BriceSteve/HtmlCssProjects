@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effet Machine à Écrire</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #282c34;
+    color: #61dafb;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2em;
+}
+
+#typewriter {
+    border-right: 2px solid #61dafb;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #61dafb; }
+}
+    </style>
+</head>
+<body>
+    <div id="typewriter"></div>
+    <script>
+       const typewriterElement = document.getElementById('typewriter');
+const texts = [
+    "Bonjour, monde!",
+    "Ceci est un effet de machine à écrire.",
+    "Il affiche une chaîne, puis l'efface.",
+    "Et passe à la suivante.",
+    "Amusez-vous bien!"
+];
+const typingSpeed = 100; // Vitesse de frappe en ms
+const eraseSpeed = 50;   // Vitesse d'effacement en ms
+const pauseBetweenTexts = 1000; // Pause entre les textes en ms
+
+let textIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeWriter() {
+    const currentText = texts[textIndex];
+
+    if (!isDeleting) {
+        // Ajouter un caractère
+        typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentText.length) {
+            // Pause avant de commencer à effacer
+            isDeleting = true;
+            setTimeout(typeWriter, pauseBetweenTexts);
+        } else {
+            setTimeout(typeWriter, typingSpeed);
+        }
+    } else {
+        // Effacer un caractère
+        typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            // Passer au texte suivant
+            isDeleting = false;
+            textIndex++;
+
+            if (textIndex === texts.length) {
+                textIndex = 0; // Revenir au début du tableau
+            }
+
+            setTimeout(typeWriter, typingSpeed);
+        } else {
+            setTimeout(typeWriter, eraseSpeed);
+        }
+    }
+}
+
+// Démarrer l'effet de machine à écrire
+typeWriter();
+    </script>
+</body>
+</html>

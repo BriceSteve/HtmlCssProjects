@@ -1,0 +1,34 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #532e2e;
+}
+ul {
+  list-style: none;
+  border: 2px solid rgb(18, 18, 20);
+  width: clamp(120px, 130px, 200px);
+  border-radius: 2px;
+  box-shadow:  10px 0 20px rgba(0,0,0,0.3);
+  position: fixed;
+  display:none;
+}
+
+ul li {
+  text-align: center;
+  padding: 4px 0;
+  transition: .3s;
+  color: #f1f1f1;
+  background: #222;
+ 
+}
+
+li:hover{
+  background: #0d14a5;
+  cursor: pointer;
+  
+}

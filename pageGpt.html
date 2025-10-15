@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Système de Pagination Amélioré</title>
+    <style>
+        :root {
+            --primary-color: #324486;
+            --secondary-color: #0b015b;
+            --accent-color: aqua;
+            --hover-color: rgb(69, 241, 12);
+            --border-color: rgb(198, 215, 11);
+            --text-light: #f1f1f1;
+            --bg-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f1f1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+            gap: 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            display: inline-block;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--hover-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a.active {
+            color: var(--accent-color);
+            font-weight: bold;
+            transform: scale(1.05);
+        }
+
+        .pagination-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .pagination {
+            display: flex;
+            background: var(--primary-color);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .pagination ul {
+            display: flex;
+            list-style-type: none;
+        }
+
+        .pagination li {
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .pagination li:last-child {
+            border-right: none;
+        }
+
+        .pagination li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .pagination li.active {
+            background: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        section {
+            width: 100%;
+            min-height: 100vh;
+            padding: 80px 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        section#one {
+            background: linear-gradient(135deg, #f1f11f, #337, red, green);
+        }
+
+        section#two {
+            background: linear-gradient(135deg, #aaaa8c, rgb(179, 13, 140), rgb(153, 78, 3), rgb(0, 4, 128));
+        }
+
+        section#three {
+            background: linear-gradient(135deg, #f4f465, rgb(222, 150, 205), rgb(17, 13, 10), rgb(11, 128, 0));
+        }
+
+        .btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: var(--secondary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--hover-color);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 0;
+                min-height: auto;
+            }
+
+            .pagination-container {
+                flex-direction: column;
+                bottom: 10px;
+            }
+
+            .pagination li {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#one" class="active">Premier</a>
+        <a href="#two">Deuxième</a>
+        <a href="#three">Troisième</a>
+    </nav>
+
+    <section id="one">
+        <div>
+            <h1 class="section-title">Première Section</h1>
+            <p>Contenu de la première page</p>
+        </div>
+    </section>
+    <section id="two">
+        <div>
+            <h1 class="section-title">Deuxième Section</h1>
+            <p>Contenu de la deuxième page</p>
+        </div>
+    </section>
+    <section id="three">
+        <div>
+            <h1 class="section-title">Troisième Section</h1>
+            <p>Contenu de la troisième page</p>
+        </div>
+    </section>
+
+    <div class="pagination-container">
+        <button class="btn prev-btn" disabled>Précédent</button>
+        <div class="pagination">
+            <ul>
+                <li class="active" data-target="#one">1</li>
+                <li data-target="#two">2</li>
+                <li data-target="#three">3</li>
+            </ul>
+        </div>
+        <button class="btn next-btn">Suivant</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments du DOM
+            const navLinks = document.querySelectorAll('nav a');
+            const paginationItems = document.querySelectorAll('.pagination li');
+            const sections = document.querySelectorAll('section');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+
+            // Variables d'état
+            let currentIndex = 0;
+            const totalSections = sections.length;
+
+            // Fonction pour mettre à jour l'état actif
+            function updateActiveState(index) {
+                // Mettre à jour les liens de navigation
+                navLinks.forEach(link => link.classList.remove('active'));
+                navLinks[index].classList.add('active');
+
+                // Mettre à jour la pagination
+                paginationItems.forEach(item => item.classList.remove('active'));
+                paginationItems[index].classList.add('active');
+
+                // Mettre à jour les boutons
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSections - 1;
+
+                // Faire défiler vers la section
+                sections[index].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Navigation par clic sur les liens
+            navLinks.forEach((link, index) => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentIndex = index;
+                    updateActiveState(currentIndex);
+                });
+            });
+
+            // Navigation par clic sur la pagination
+            paginationItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateActiveState(currentIndex);
+                });
+            });
+
+            // Bouton précédent
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateActiveState(currentIndex);
+                }
+            });
+
+            // Bouton suivant
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < totalSections - 1) {
+                    currentIndex++;
+                    updateActiveState(currentIndex);
+                }
+            });
+
+            // Détection du scroll pour mettre à jour l'état actif
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= sectionTop - 100 && window.scrollY < sectionTop + sectionHeight - 100) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                const currentLinkIndex = Array.from(navLinks).findIndex(link => 
+                    link.getAttribute('href') === `#${currentSection}`
+                );
+
+                if (currentLinkIndex !== -1 && currentLinkIndex !== currentIndex) {
+                    currentIndex = currentLinkIndex;
+                    updateActiveState(currentIndex);
+                }
+            });
+
+            // Initialisation
+            updateActiveState(0);
+        });
+    </script>
+</body>
+</html>

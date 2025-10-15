@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slider d'Images</title>
+  <style>/* Style de base pour la page */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f4f4;
+      height: 100vh;
+    }
+    
+    /* Conteneur du slider */
+    .slider-container {
+      position: relative;
+      width: 70%;
+      max-width: 300px;
+      overflow: hidden; /* Cacher les images qui dépassent */
+      border-radius: 10px;
+    }
+    
+    /* Slider qui contient les images */
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease; /* Transition douce lors du déplacement des images */
+    }
+    
+    .slider img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    
+    /* Boutons de navigation */
+    button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      border-radius: 50%;
+      z-index: 10;
+    }
+    
+    button:hover {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    
+    /* Positionnement des boutons */
+    .prev {
+      left: 10px;
+    }
+    
+    .next {
+      right: 10px;
+    }
+    </style>
+</head>
+<body>
+  <div class="slider-container">
+    <div class="slider">
+      <img src="image/images (11).jpg" alt="Image 1">
+      <img src="image/images (5).jpg" alt="Image 2">
+      <img src="image/images (8).jpg" alt="Image 3">
+    </div>
+    <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+
+  <script>
+    // Déclaration des variables
+let currentIndex = 0;
+const slides = document.querySelectorAll('.slider img');
+const totalSlides = slides.length;
+
+// Fonction pour afficher la bonne image
+function moveSlide(step) {
+  currentIndex += step;
+  if (currentIndex < 0) {
+    currentIndex = totalSlides - 1; // Si on est avant la première image, on va à la dernière
+  }
+  if (currentIndex >= totalSlides) {
+    currentIndex = 0; // Si on dépasse la dernière image, on retourne à la première
+  }
+  updateSliderPosition();
+}
+
+// Fonction pour mettre à jour la position du slider
+function updateSliderPosition() {
+  const newTransformValue = -currentIndex * 100; // Déplacement basé sur l'index de l'image
+  const slider = document.querySelector('.slider');
+  slider.style.transform = `translateX(${newTransformValue}%)`;
+}
+
+// (Optionnel) Vous pouvez aussi ajouter un défilement automatique
+setInterval(() => {
+  moveSlide(1);
+}, 3000); // Change l'image toutes les 3 secondes
+
+  </script>
+</body>
+</html>

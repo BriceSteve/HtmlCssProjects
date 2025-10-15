@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #223;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      button {
+        padding: 20px 30px;
+        font-size: clamp(25px, 6vw, 40px);
+        background: blue;
+        border-radius: 16px;
+        border: 0;
+        border: 1px solid rgb(42, 210, 236);
+        color: #fff;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(-18px);
+        display: block;
+      }
+      div {
+        width: 100px;
+        background: #000;
+        height: 2500px;
+      }
+      button.active {
+        animation: animate 0.7s ease-out;
+      }
+      @keyframes animate {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div></div>
+    <button>Salut les gens</button>
+    <div></div>
+    <script>
+      const button = document.querySelector("button");
+      function handleIntersect(entries) {
+        if (entries[0].isIntersecting) {
+          entries[0].target.classList.add('active');
+        }
+      }
+      let option = {
+        root: null,
+        rootMargin: "-10% 0px",
+        threshold: 0,
+      };
+
+      const observer = new IntersectionObserver(handleIntersect, option);
+      observer.observe(button);
+    </script>
+  </body>
+</html>

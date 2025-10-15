@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      h1 {
+        font-family: basedone;
+        font-size: clamp(27px, 7vw, 65px);
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+        scroll-margin: 400px;
+      }
+      .container {
+        min-height: 100vh;
+      }
+      section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        scroll-snap-align: center;
+      }
+      section:nth-child(1) {
+        background: goldenrod;
+      }
+      section:nth-child(2) {
+        background: crimson;
+      }
+      section:nth-child(3) {
+        background: midnightblue;
+      }
+      section:nth-child(4) {
+        background: thistle;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="section_1"><h1>First</h1></section>
+      <section class="section_2"><h1>Second</h1></section>
+      <section class="section_3"><h1>Third</h1></section>
+      <section class="section_4"><h1>Fourth</h1></section>
+    </div>
+  </body>
+</html>

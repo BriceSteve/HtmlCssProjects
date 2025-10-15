@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: sans-serif;
+        background: #333333;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .marquee-container {
+        display: flex;
+        align-items: center;
+        background: #25284c;
+        overflow: hidden;
+      }
+
+      .marquee {
+        font-size: 100px;
+        line-height: 1.3;
+        font-family: sans-serif;
+        padding: 24px 0;
+        color: #fff;
+        white-space: nowrap;
+        animation: animate 30.5s infinite linear;
+      }
+      .marquee:after{
+        content: "LONDON - PARIS - SYDNEY - TOKYO - NEW YORK - BERLIN - ROME";
+        background: red;
+      }
+      @keyframes animate {
+        0%{
+            transform: translateX(0);
+        }
+        100%{
+            transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="marquee-container">
+        <div class="marquee">
+            LONDON-PARIS-SYDNEY
+            TOKYO-NEW YORK-BERLIN-ROME
+        </div>
+    </div>
+  </body>
+</html>

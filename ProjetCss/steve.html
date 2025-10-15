@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="seven.css">
+    <title>Animation</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #000;
+    color: #eee;
+}
+.container {
+    height: 100vh;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+}
+
+.container p{
+    padding: 0.5em;
+    font-weight: bold;
+    letter-spacing:0.2em;
+    text-align:center;
+    overflow: hidden;
+}
+
+.container p span.typed-text{
+    font-size: normal;
+    color: #dd7732;
+}
+.container span.cursor{
+    display: inline-block;
+    background: #ccc;
+    margin-left: 0.1rem;
+    width: 3px;
+    animation: blink 1s infinite;
+}
+.container  p span.cursor.typing{
+    animation: none;
+}
+@keyframes blink {
+    0%{
+        background: #ccc;
+    }
+    45%{
+        background: #ccc;
+    }
+    50%{
+        background: transparent;
+    }
+    99%{
+        background: transparent;
+    }
+    100%{
+        background: #ccc;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p>La programmation est <span class="typed-text"></span><span class="cursor">&nbsp;</span>
+        </p>
+    </div>
+    <script>
+        const typedtextspan = document.querySelector('.typed-text');
+        const cursorSpan = document.querySelector('.cursor');
+        console.log(typedtextspan, cursorSpan);
+
+
+        const textArray = ["Innovante", "complexe", "Logique", "Abstraite", "Structuree", "Precise", "programmationEst"];
+
+        const typingDelay = 200;
+        const erasingDelay = 100;
+        const newTextDelay = 2000;
+        let textArrayIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < textArray[textArrayIndex].length) {
+                if (!cursorSpan.classList.contains("typing")) {
+                    cursorSpan.classList.add("typing")
+                }
+                typedtextspan.textContent += textArray[textArrayIndex][charIndex];
+                charIndex++;
+                setTimeout(type, typingDelay);
+            } else {
+                cursorSpan.classList.remove("typing");
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                if (!cursorSpan.classList.contains("typing")) {
+                    cursorSpan.classList.add("typing")
+                }
+                typedtextspan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1)
+                charIndex--;
+                setTimeout(erase, erasingDelay);
+            } else {
+                cursorSpan.classList.remove("typing");
+                textArrayIndex ++;
+                if(textArrayIndex >= textArray.length){
+                    textArrayIndex = 0;
+                }
+                setTimeout(type, typingDelay + 1100);
+            }
+        }
+       /* document.addEventListener("DomContenLoaded", function() {
+            if(textArray.length){
+                setTimeout(type, newTextDelay + 250);
+            }
+        })  */
+        type();
+    </script>
+</body>
+
+</html>

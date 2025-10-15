@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="progressBar.css">
+</head>
+
+<body>
+    <div class="loading">
+        <div class="percent">100%</div>
+        <div class="text">Completed</div>
+        <div class="progress-bar"> <!--bar de progression-->
+            <div class="progress"></div> <!-- la dite Progression-->
+        </div>
+    </div>
+    <script>
+        const percent = document.querySelector('.percent')
+        const progress = document.querySelector('.progress')
+        const text = document.querySelector('.text')
+        let count = 0;
+        let per = 0;
+        const loading = setInterval(animate, 100);
+
+        function animate() {
+            if (count == 100 && per == 400) {
+                clearInterval(loading)
+                percent.classList.add("text-blink");
+                text.style.display = "block";
+            } else {
+                
+                per += 4;
+                count++;
+                progress.style.width = per + 'px';
+                percent.textContent = count + '%'
+            }
+        }
+    </script>
+</body>
+
+</html>

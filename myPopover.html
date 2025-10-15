@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Courier New", Courier, monospace; /* Police type machine à écrire */
+        background-color: #f1f1f1;
+        color: black;
+      }
+      nav {
+        position: fixed;
+        width: 100%;
+        background: #fff;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        flex-direction: column;
+        row-gap: 30px;
+      }
+      .container .card-container {
+        width: 300px;
+        background: #fff;
+        min-height: 90px;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 7px 10px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        z-index: 2;
+      }
+      img {
+        border-radius: 50%;
+      }
+      .card-container .card {
+        display: flex;
+        gap: 20px;
+      }
+      .card-container:nth-child(2){
+        height: 300px;
+        opacity: 0;
+        scale: 0;
+        transition: .8s;
+      }
+      .card-container:nth-child(2).active{
+        opacity: 1;
+        scale: 1;
+        transition: 1s;
+      }
+      .card-container:nth-child(2) .card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+      }
+      button{
+        height: 72px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .overlay{
+        background: #222;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        transition: .3s;
+      }
+      .overlay.active{
+        opacity: 0;
+        transition: .35s;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h3>😎 HTML-only Popover</h3>
+    </nav>
+    <div class="container">
+      <div class="card-container">
+        <div class="card card-1">
+            <button>
+              <img src="image/terre.jpg" alt="" height="70px" />
+            </button>
+          <div class="card-text">
+            <h4>Stevo Nanghai</h4>
+            <p>@est tres beau</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-container">
+        <div class="card card-2">
+          <img src="image/terre.jpg" alt="" height="70px" />
+          <div class="card-text">
+            <h4>Stevo Nanghai</h4>
+            <p>@est tres beau</p>
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Rerum
+              harum magni debitis accusantium est ratione saepe impedit ad nam
+              eos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overlay"></div>
+    <script>
+      const container = [...document.querySelectorAll('.card-container')];
+      const overlay = document.querySelector('.overlay');
+      console.log(overlay);
+      
+      container[0].addEventListener('click', () => {
+        container[1].classList.toggle('active')
+        overlay.classList.toggle('active')
+      })
+      
+      overlay.addEventListener('click', () => {
+        container[1].classList.toggle('active')
+        overlay.classList.toggle('active')
+      })
+    </script>
+  </body>
+</html>

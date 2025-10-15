@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=  , initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="sixth.css">
+</head>
+
+<body>
+    <main>
+        <div class="row">
+            <div class="column">
+                <img src="image/bgFree.jpg" alt="Galaxie">
+            </div>
+            <div class="column">
+                <img src="image/planet.jpg" alt="Planete">
+            </div>
+            <div class="column">
+                <img src="image/ray-hennessy-xUUZcpQlqpM-unsplash.jpg" alt="Loup">
+            </div>
+        </div>
+        <div class="container">
+            <span class="closebtn">&times</span>
+            <img id="expandedImg">
+            <div id="imgtext">Naruto</div>
+        </div>
+    </main>
+    <script>
+
+        function steve(e) {
+            const expandingImg = document.querySelector('#expandedImg');
+            const imgText = document.querySelector('#imgtext');
+            const imgs = e.target;
+            console.log(imgs);
+
+            expandingImg.src = imgs.src;
+            imgText.textContent = imgs.alt;
+            /* selectionner le parent d'un element  on peut utiliser parend node ou parentElemnet
+             donc dans une animation si on ne specifie pas la fin ca va essayer d'aller a la valeur initiale automatiquement*/
+            expandingImg.parentElement.style.display = "block";
+        }
+
+        const img = [...document.querySelectorAll('.column img')];
+        console.log(img);
+
+        img.forEach((item, i) => {
+            item.addEventListener("click", steve)
+        })
+
+        const btn = document.querySelector('.closebtn');
+        btn.addEventListener("click", (e) => {
+            (e.currentTarget).parentNode.style.display = "none"
+        })
+
+    </script>
+</body>
+
+</html>

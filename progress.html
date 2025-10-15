@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barre de Progression Fluide</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.progress-container {
+    width: 80%;
+    max-width: 400px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    width: 0;
+    height: 30px;
+    background-color: #76c7c0;
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out; /* Animation fluide */
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-text" id="progressText">0%</div>
+    </div>
+
+    <script>
+        let progressBar = document.getElementById('progressBar');
+let progressText = document.getElementById('progressText');
+let width = 0;
+
+function animateProgressBar() {
+    let interval = setInterval(frame, 20); // Rafraîchit toutes les 20ms
+
+    function frame() {
+        if (width >= 100) {
+            clearInterval(interval); // Arrête l'animation à 100%
+        } else {
+            width += 0.5; // Augmente la largeur de 0.5% à chaque étape
+            progressBar.style.width = width + '%';
+            progressText.textContent = Math.round(width) + '%'; // Arrondit le pourcentage
+        }
+    }
+}
+
+animateProgressBar(); // Démarre l'animation
+    </script>
+</body>
+</html>

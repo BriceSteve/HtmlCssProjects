@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'onglets</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+}
+
+.tabs-container {
+    width: 60%;
+    margin: 50px auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    background-color: #f1f1f1;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+    background-color: #ddd;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tab-btn:hover {
+    background-color: #aaa;
+}
+
+.tab-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="tabs-container">
+    <!-- Onglets -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'home')">Accueil</button>
+        <button class="tab-btn" onclick="openTab(event, 'services')">Services</button>
+        <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
+    </div>
+
+    <!-- Contenu des onglets -->
+    <div id="home" class="tab-content active">
+        <h2>Bienvenue à l'Accueil</h2>
+        <p>Ceci est la section d'accueil.</p>
+    </div>
+    <div id="services" class="tab-content">
+        <h2>Nos Services</h2>
+        <p>Ceci est la section des services.</p>
+    </div>
+    <div id="contact" class="tab-content">
+        <h2>Contactez-nous</h2>
+        <p>Ceci est la section de contact.</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+    // Cache tous les contenus des onglets
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => {
+        content.classList.remove('active');
+    });
+
+    // Enlève la classe "active" de tous les onglets
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    // Affiche le contenu du nouvel onglet
+    document.getElementById(tabName).classList.add('active');
+
+    // Ajoute la classe "active" à l'onglet sélectionné
+    evt.currentTarget.classList.add('active');
+}
+
+// Initialiser l'onglet actif au chargement
+document.querySelector('.tab-btn.active').click();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Machine à Écrire</title>
+    
+</head>
+<body>
+    <h1><span class="cursor"></span></h1>
+
+    <script>
+        const title = document.querySelector("h1");
+        const words = ["bonjour", "salut", "nouveau", "Chien"];
+        let currentWordIndex = 0;
+
+        // Fonction pour écrire un mot lettre par lettre
+        function write(word, index) {
+            if (index < word.length) {
+                title.textContent += word[index]; // Ajouter la lettre suivante
+                index++;
+                setTimeout(() => write(word, index), 100); // Délai entre chaque lettre
+            } else {
+                // Mot entièrement affiché, commencer la suppression après un délai
+                setTimeout(() => erase(word, word.length), 1000); // Délai avant de supprimer
+            }
+        }
+
+        // Fonction pour effacer un mot lettre par lettre
+        function erase(word, index) {
+            if (index >= 0) {
+                title.textContent = word.substring(0, index); // Supprimer la dernière lettre
+                index--;
+                setTimeout(() => erase(word, index), 100); // Délai entre chaque suppression
+            } else {
+                // Mot entièrement supprimé, passer au mot suivant
+                currentWordIndex = (currentWordIndex + 1) % words.length; // Boucler sur le tableau de mots
+                setTimeout(() => write(words[currentWordIndex], 0), 500); // Délai avant de commencer le mot suivant
+            }
+        }
+
+        // Démarrer l'animation après un court délai initial
+        setTimeout(() => {
+            write(words[currentWordIndex], 0);
+        }, 500);
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #222;
+      }
+      input:invalid{
+        border: 1px solid red;
+      }
+      input:valid{
+        border: 1px solid green;
+      }
+      input{
+        outline: none;
+        position:absolute;
+        display: flex;
+        justify-content: center;
+         align-items: center;
+      }
+
+    </style>
+  </head>
+  <body>
+    <form>
+      <input type="text" required pattern="[a-z0-9]{6,}" id="myInput"/>
+      <button type="submit">Valider</button>
+    </form>
+    <script>
+        /* 
+         sur les formulaire on a les attributs maxlenth et minLength pour restreindre l'utilisateur a un nombre de caractere precis
+         pour number on utilise max et min
+        */
+
+        let input = document.getElementById('myInput');
+        input.setCustomValidity('Mon Message Personnaliser');
+/* pour personnaliser les messages d'erreur lorsque nous soumettont nos inputs, nous utilisont la methode   setCustomValidity($MonMessage)*/
+        const tito = document.querySelector('.let');
+        for(let i = 0; i < 6; i++){
+            console.log(i);
+            
+        }
+    </script>
+  </body>
+</html>

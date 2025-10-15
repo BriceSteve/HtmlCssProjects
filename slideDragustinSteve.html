@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *,
+      ::before,
+      ::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+        background: #f2f2f2;
+      }
+      .main-content {
+        padding: 3vw 5vw 5vw;
+      }
+      h1 {
+        font-family: basedone;
+        font-size: clamp(25px, 7vw, 70px);
+        font-weight: 200;
+      }
+      h1 + span {
+        font-size: clamp(14px, 2vw, 20px);
+      }
+      .slideshow-container {
+        margin-top: 4vw;
+        overflow: hidden;
+        min-height: 60vmin;
+        cursor: grab;
+        position: relative;
+      }
+      .slideshow-container:active {
+        cursor: grabbing;
+      }
+      .slideshow {
+        position: absolute;
+        height: 100%;
+        display: flex;
+        pointer-events: none;
+        background: crimson;
+      }
+      .slide {
+        flex-shrink: 0;
+        height: 100%;
+        width: 80vmin;
+        color: #fff;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .slide:not(:nth-child(1)) {
+        margin-left: 10px;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      .slide h3,
+      .slide a {
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.39);
+      }
+      .slide h2 {
+        position: absolute;
+        top: clamp(10px, 2vw, 20px);
+        left: clamp(10px, 2vw, 20px);
+        font-size: clamp(20px, 3vw, 40px);
+        font-weight: 300;
+      }
+      .slide a {
+        position: absolute;
+        bottom: clamp(10px, 2vw, 20px);
+        right: clamp(10px, 2vw, 20px);
+        font-size: clamp(16px, 3vw, 20px);
+        font-weight: 300;
+        color: #fff;
+        pointer-events: auto;
+      }
+      .s1 {
+        background: url(image/bgFree.jpg);
+      }
+      .s2 {
+        background: url(image/fleur1.jpg);
+      }
+      .s3 {
+        background: url(image/fleur2.jpg);
+      }
+      .s4 {
+        background: url(image/terre.jpg);
+      }
+      .s5 {
+        background: url(image/anirudh-Xu4Pz7GI9JY-unsplash.jpg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <h1>Select your dream resort</h1>
+      <span>Relax in a special place</span>
+      <div class="slideshow-container">
+        <div class="slideshow">
+          <div class="slide s1">
+            <div class="overlay"></div>
+            <h2>House</h2>
+            <a href="#">Explore it</a>
+          </div>
+          <div class="slide s2">
+            <div class="overlay"></div>
+            <h2>House</h2>
+            <a href="#">Explore it</a>
+          </div>
+          <div class="slide s3">
+            <div class="overlay"></div>
+            <h2>House</h2>
+            <a href="#">Explore it</a>
+          </div>
+          <div class="slide s4">
+            <div class="overlay"></div>
+            <h2>House</h2>
+            <a href="#">Explore it</a>
+          </div>
+          <div class="slide s5">
+            <div class="overlay"></div>
+            <h2>House</h2>
+            <a href="#">Explore it</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const slider = document.querySelector(".slideshow-container");
+      let holding = false;
+      let firstClick, alreadyLeftScrolled;
+
+      slider.addEventListener("mousedown", (e) => {
+        holding = true;
+        firstClick = e.pageX - slider.offsetLeft;
+        alreadyLeftScrolled = slider.scrollLeft;
+      });
+
+      slider.addEventListener("mousemove", (e) => {
+        if (!holding) return;
+        const x = e.pageX - slider.offsetLeft;
+        const scrolled = x - firstClick;
+        console.log(`${scrolled} et ${alreadyLeftScrolled}`);
+
+        slider.scrollLeft = alreadyLeftScrolled - scrolled;
+      });
+
+      slider.addEventListener("mouseup", () => {
+        holding = false;
+      });
+
+      slider.addEventListener("mouseleave", () => {
+        holding = false;
+      });
+    </script>
+  </body>
+</html>

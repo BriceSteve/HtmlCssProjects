@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider avec ScrollLeft</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        .slider-container {
+            width: 80%;
+            max-width: 800px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Masquer la barre de défilement pour Firefox */
+        }
+
+        .slider::-webkit-scrollbar {
+            display: none; /* Masquer la barre de défilement pour Chrome, Safari */
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .nav-button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+
+        .nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider" id="slider">
+            <img class="slide" src="image/bgFree.jpg" alt="Image 1">
+            <img class="slide" src="image/giraffe.jpg" alt="Image 2">
+            <img class="slide" src="image/terre.jpg" alt="Image 3">
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="scrollSlider(-1)">&#10094;</button>
+            <button class="nav-button" onclick="scrollSlider(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const slideWidth = slider.querySelector('.slide').offsetWidth;
+
+        function scrollSlider(direction) {
+            slider.scrollLeft += direction * slideWidth;
+        }
+
+        // Optionnel : défilement automatique
+        /*setInterval(() => {
+            if (slider.scrollLeft >= slideWidth * (slider.children.length - 1)) {
+                slider.scrollLeft = 0; // Retour au début
+            } else {
+                slider.scrollLeft += slideWidth; // Défilement vers la droite
+            }
+        }, 3000); // Change d'image toutes les 3 secondes*/
+    </script>
+</body>
+</html>

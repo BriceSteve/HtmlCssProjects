@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horloge en CSS et JavaScript</title>
+    <style>
+        /* Conteneur de l'horloge */
+        .clock {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 50px auto;
+            border: 2px solid black;
+            border-radius: 50%;
+        }
+
+        /* Points pour les heures */
+        .hour-mark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: black;
+            border-radius: 50%;
+            transform-origin: 100px 100px; /* Centre du cercle */
+        }
+
+        /* Aiguilles */
+        .hand {
+            position: absolute;
+            background-color: black;
+            transform-origin: 50% 100%; /* Rotation à partir du bas */
+            left: 50%;
+            bottom: 50%;
+        }
+
+        /* Aiguille des heures */
+        .hour-hand {
+            width: 4px;
+            height: 50px;
+        }
+
+        /* Aiguille des minutes */
+        .minute-hand {
+            width: 3px;
+            height: 70px;
+        }
+
+        /* Aiguille des secondes */
+        .second-hand {
+            width: 2px;
+            height: 80px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <!-- Points pour les heures -->
+        <div class="hour-mark" style="transform: rotate(0deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(30deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(60deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(90deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(120deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(150deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(180deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(210deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(240deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(270deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(300deg) translate(95px);"></div>
+        <div class="hour-mark" style="transform: rotate(330deg) translate(95px);"></div>
+
+        <!-- Aiguilles -->
+        <div class="hand hour-hand" id="hour-hand"></div>
+        <div class="hand minute-hand" id="minute-hand"></div>
+        <div class="hand second-hand" id="second-hand"></div>
+    </div>
+
+    <script>
+        // Fonction pour mettre à jour l'horloge
+        function updateClock() {
+            const now = new Date(); // Obtenir l'heure actuelle
+
+            // Calculer les angles pour chaque aiguille
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours() % 12; // Convertir en format 12 heures
+
+            const secondAngle = (seconds / 60) * 360; // 360° en 60 secondes
+            const minuteAngle = (minutes / 60) * 360 + (seconds / 60) * 6; // 360° en 60 minutes + décalage des secondes
+            const hourAngle = (hours / 12) * 360 + (minutes / 60) * 30; // 360° en 12 heures + décalage des minutes
+
+            // Appliquer les rotations aux aiguilles
+            document.getElementById('hour-hand').style.transform = `rotate(${hourAngle}deg)`;
+            document.getElementById('minute-hand').style.transform = `rotate(${minuteAngle}deg)`;
+            document.getElementById('second-hand').style.transform = `rotate(${secondAngle}deg)`;
+        }
+
+        // Mettre à jour l'horloge toutes les secondes
+        setInterval(updateClock, 1000);
+
+        // Initialiser l'horloge immédiatement
+        updateClock();
+    </script>
+</body>
+</html>

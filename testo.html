@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        flex-direction: column;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      h1 {
+        font-size: 7rem;
+        columns: #000;
+        background: crimson;
+      }
+      .container{
+        width: clamp(304px, 100%, 500px);
+        height: 400px;
+        padding: 12px;
+        border: 3px solid green;
+      }
+      img{
+        display: flex;
+        width: 100%;
+        height: 90%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <img src="image/imageBoruto.jpg" alt="">
+        <div class="destination__detail">
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, inventore?</p>
+        </div>
+    </div>
+    <h1>la maison est tres belle</h1>
+  </body>
+</html>

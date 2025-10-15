@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: sans-serif;
+        color: rgba(0, 0, 0, 0.6);
+        --taille: 200px;
+      }
+      .container {
+        height: 100%;
+        display: grid;
+        --tailleClamp: clamp(200px, var(--taille), 50vw);
+        grid-template-columns: var(--tailleClamp) 1fr;
+        height: 100%;
+      }
+      aside.aside {
+        background: rgb(2, 126, 2);
+        position: relative;
+      }
+      aside nav.nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap:7px ;
+        margin-top: calc(13px + 3vw);
+      }
+      nav.nav a {
+        text-decoration: none;
+        font-size: 20px;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+      }
+      nav.nav a:hover {
+        background: rgba(0, 0, 0.1, 0.1);
+      }
+      main {
+        text-align: center;
+        background: #f1f1f1;
+        padding: 10px;
+      }
+      aside.aside .stick {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 6px;
+        height: 100%;
+        background: #df6004;
+        cursor: w-resize;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside class="aside">
+        <div class="stick"></div>
+        <nav class="nav">
+          <a href="#">Accueil</a>
+          <a href="#">A propos</a>
+          <a href="#">Services</a>
+          <a href="#">Contact</a>
+        </nav>
+      </aside>
+      <main>
+        <h1>Bienvenue sur Mon site Web</h1>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quaerat
+          sapiente quam laudantium molestiae at natus incidunt saepe facilis
+          aperiam labore deserunt voluptates voluptatem minima recusandae aut,
+          ipsa quidem similique temporibus, magni consequuntur eaque. Ad, culpa.
+        </p>
+        <p>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptate a,
+          tempora vel harum eos maiores consequatur reprehenderit corrupti
+          explicabo voluptates enim qui! Maiores omnis impedit veritatis ea
+          modi, labore voluptatum voluptas nam iste repellat?
+        </p>
+      </main>
+    </div>
+    <script>
+      let taille = localStorage.getItem("taille");
+      document.body.style.setProperty("--taille", taille);
+
+      const container = document.querySelector(".container");
+      const stick = container.querySelector("aside .stick");
+      stick.addEventListener("pointerdown", resize);
+
+      document.addEventListener("pointerup", () => {
+        window.removeEventListener("pointermove", windMove);
+      });
+
+      function resize(e) {
+        e.preventDefault();
+        window.addEventListener("pointermove", windMove);
+      }
+      function windMove(e) {
+        e.preventDefault;
+        let taille = e.clientX + "px";
+        document.body.style.setProperty("--taille", taille);
+        localStorage.setItem("taille", taille);
+      }
+    </script>
+  </body>
+</html>

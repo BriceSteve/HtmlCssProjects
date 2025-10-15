@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Effet Machine à Écrire sur Plusieurs Mots</title>
+  <style>/* Style de base pour la page */
+    body {
+      font-family: 'Courier New', Courier, monospace; /* Police type machine à écrire */
+      background-color: #1e1e1e;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    
+    /* Conteneur pour l'effet */
+    .container {
+      text-align: center;
+      font-size: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    
+    /* Effet du curseur clignotant */
+    #text {
+      border-right: 2px solid #fff;
+      padding-right: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+    }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <p id="text"></p>
+  </div>
+  <script>
+    // Liste de mots à afficher
+const words = [" Bienvenue ", "sur ", "mon", " site", " web!", " Profitez", " de", " l'expérience."];
+let currentWord = 0;
+let currentCharacter = 0;
+
+// Élément où afficher le texte
+const textElement = document.getElementById('text');
+
+// Vitesse de frappe (en millisecondes)
+const typingSpeed = 100;
+const wordInterval = 1000; // Intervalle entre chaque mot (en millisecondes)
+
+// Fonction qui simule l'effet machine à écrire pour un mot
+function typeWord(word) {
+  // Réinitialisation du texte à chaque nouveau mot
+  textElement.innerHTML = "";
+
+  // Fonction qui écrit chaque caractère du mot
+  function typeCharacter() {
+    if (currentCharacter < word.length) {
+      textElement.innerHTML += word.charAt(currentCharacter);
+      currentCharacter++;
+      setTimeout(typeCharacter, typingSpeed); // Appel récursif pour écrire le prochain caractère
+    } else {
+      // Passe au mot suivant après un petit délai
+      setTimeout(nextWord, wordInterval);
+    }
+  }
+
+  typeCharacter(); // Démarre l'écriture du mot
+}
+
+// Fonction pour passer au mot suivant
+function nextWord() {
+  if (currentWord < words.length) {
+    typeWord(words[currentWord]);
+    currentWord++;
+    currentCharacter = 0; // Réinitialiser la position du caractère pour le prochain mot
+  }
+}
+
+// Lancer l'animation dès que la page est prête
+window.onload = nextWord;
+
+  </script>
+</body>
+</html>

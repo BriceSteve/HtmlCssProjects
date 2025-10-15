@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="fourth.css" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div class="container-menus">
+      <ul>
+        <li>Orange</li>
+        <li>Vert</li>
+        <li>Bleu</li>
+        <li>jaune</li>
+      </ul>
+    </div>
+    <script>
+      const tab = ["orange", "green", "blue", "yellow"];
+      const ul = document.querySelector("ul");
+      const li = [...document.querySelectorAll("ul li")];
+      const body1 = document.querySelector("body");
+
+      document.addEventListener("contextmenu", toggleCustom);
+      document.addEventListener("click", toggleCustom);
+
+      function toggleCustom(e) {
+        console.log(e);
+
+        //Pour determiner le type d'evenement: e.type
+        if (e.type === "contextmenu") {
+          e.preventDefault();
+          ul.style.display = "block";
+          ul.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        } else if (e.type === "click") {
+          ul.style.display = "none";
+        }
+        li.forEach((item, index) => {
+          item.addEventListener("click", () => {
+            console.log(tab[index]);
+
+            document.body.style.backgroundColor = tab[index];
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

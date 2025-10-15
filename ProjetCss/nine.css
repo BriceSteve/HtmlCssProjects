@@ -1,0 +1,42 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: sans-serif;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #0f0d7d;
+}
+
+.containerToggle{
+    position: relative;
+    width: 400px;
+    height: 180px;
+    background: #f1f1f1;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+.containerToggle::before {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border-radius: 100%;
+    background: #282dd0;
+    top: 13px;
+    left: 18px;
+    transition: all .3s ease-in-out;
+}
+
+.containerToggle.active::before {
+   left: calc(55% + 10px);
+}
+
+body.active{
+    background: #000;
+}

@@ -1,0 +1,62 @@
+*,
+::before,
+::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+    background: #191919;
+}
+
+.gallery{
+    width: 900px;
+    display: flex;
+    overflow-x: scroll;
+}
+.gallery div{
+    width: 100%;
+    background: #b40a0a;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 20px;
+    padding: 10px;
+    flex: none;
+}
+
+.gallery div img{
+   width: 100%;
+   height: 100%;
+   object-fit: contain;
+   transition: transform 0.5s;
+   filter: grayscale(100%);
+   cursor: pointer;
+}
+
+.gallery::-webkit-scrollbar{
+    display: none;
+}
+
+.gallery-wrap{
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    margin: 10% auto;
+}
+.nextBtn, .backBtn {
+    width: 50px;
+    cursor: pointer;
+    outline: 0;
+    border: 0;
+    color: #f1f1f1;
+    background: #2c36f0;
+    font-size: 20px;
+    border-radius: 12px;
+    margin: 10px;
+}
+
+.gallery div img:hover {
+    filter: grayscale(0);
+    transform: scale(1.1);
+}

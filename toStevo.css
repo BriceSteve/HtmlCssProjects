@@ -1,0 +1,105 @@
+*,
+::before,
+::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, blue, rgb(48, 94, 40), rgb(231, 14, 198));
+}
+
+.container-form {
+  background: #f1f1f1;
+  padding: 19px;
+  width: 320px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.container-form input {
+  padding: 7px 3px;
+  width: 75%;
+  border-radius: 4px;
+  outline: none;
+  border: 0;
+  border: 1px solid rgb(187, 145, 190);
+}
+
+.container-form button {
+  width: 20%;
+  background: #5c09eb;
+  cursor: pointer;
+  outline: 0;
+  border: 0;
+  font-size: 18px;
+  color: #f1f1f1;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+button:active {
+  transform: scale(0.85);
+}
+input:focus {
+  border: 1.4px solid rgb(142, 11, 194);
+  background: #ece5ec;
+}
+
+.tasks {
+  background: #f1f1f1;
+  min-height: 50px;
+  width: 320px;
+  max-height: 500px;
+  margin-top: 20px;
+  border-radius: 2px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.task {
+  background: #f1f1f1;
+  padding: 10px 12px;
+  min-width: 300px;
+  width: 60%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  border-radius: 3px;
+  margin-top: 10px;
+  box-shadow: 0 4px 3px rgba(0, 0, 0, 0.3);
+}
+
+.del {
+  width: 20%;
+  margin-left: 5px;
+  background: #96020a;
+  cursor: pointer;
+  outline: 0;
+  border: 0;
+  font-size: 18px;
+  color: #f1f1f1;
+  border-radius: 3px;
+  transition: 0.3s;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected{
+    text-decoration: line-through;
+}
+
+.spin {
+    word-break: break-all;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgb(9, 10, 9);
+      }
+      .container {
+        position: relative;
+        background: greenyellow;
+        height: 260px;
+        width: 400px;
+        border: 12px solid #fff;
+        border-radius: 5px;
+        overflow: hidden;
+        overflow-x: scroll;
+        scroll-behavior: smooth;
+      }
+      .container::-webkit-scrollbar {
+        display: none; /* Masquer la barre de défilement pour Chrome, Safari */
+      }
+
+      button.btn {
+        padding: 7px 18px;
+        font-size: 20px;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        background: blue;
+        border-radius: 16px;
+        transition: 0.3s;
+        z-index: 1000;
+      }
+      button.btn:active {
+        transform: scale(0.9);
+      }
+      .carousel-img .img-container {
+        width: 400px;
+        height: 260px;
+        border: 10px solid #fff;
+        border-radius: 5px;
+      }
+      .carousel-img {
+        position: absolute;
+        display: flex;
+        background: yellow;
+        top: 0;
+        transition: 1s;
+      }
+      .carousel-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="carousel-img">
+        <div class="img-container">
+          <img src="image/imageBoruto.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/bgFree.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/fleur1.jpg" alt="" />
+        </div>
+        <div class="img-container">
+          <img src="image/nartutoTeam.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-prev" onclick="scrollSlider(-1)">-</button>
+    <button class="btn btn-next" onclick="scrollSlider(+1)">+</button>
+    <script>
+      const container = document.querySelector(".container");
+
+      function scrollSlider(direction) {
+        container.scrollLeft += direction * 410;
+      }
+    </script>
+  </body>
+</html>

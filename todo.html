@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="todo.css">
+    <title>todo</title>
+</head>
+<body>
+    <div class="container">
+        <h2>To Do List</h2>
+        <form>
+            <input type="text" placeholder="ecriver moi">
+            <button>+</button>
+        </form>
+        <div class="result"></div>
+    </div>
+    <script>
+        const input = document.querySelector('input');
+        let valuo = input.value;
+        const button = document.querySelector('button')
+        const result = document.querySelector(".result")
+
+        button.addEventListener("click", () =>  {
+            if(input.value === "") return ;
+            let p = document.createElement("p");
+            valeur = input.value;
+            p.textContent = valeur;
+            result.appendChild(p);
+            console.log(p)
+            return;
+
+        });
+        
+        
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .password-display {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        #password {
+            flex-grow: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        #copyBtn {
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #copyBtn:hover {
+            background: #218838;
+        }
+        .options {
+            margin-bottom: 20px;
+        }
+        .option {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        label {
+            font-size: 16px;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button#generateBtn {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button#generateBtn:hover {
+            background: #0056b3;
+        }
+        #message {
+            margin-top: 10px;
+            color: #28a745;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        <div class="password-display">
+            <input type="text" id="password" readonly value="Click Generate!">
+            <button id="copyBtn">Copy</button>
+        </div>
+        <div class="options">
+            <div class="option">
+                <label>Length (8-50):</label>
+                <input type="number" id="length" min="8" max="50" value="12">
+            </div>
+            <div class="option">
+                <label>Include Uppercase:</label>
+                <input type="checkbox" id="uppercase" checked>
+            </div>
+            <div class="option">
+                <label>Include Lowercase:</label>
+                <input type="checkbox" id="lowercase" checked>
+            </div>
+            <div class="option">
+                <label>Include Numbers:</label>
+                <input type="checkbox" id="numbers" checked>
+            </div>
+            <div class="option">
+                <label>Include Symbols:</label>
+                <input type="checkbox" id="symbols" checked>
+            </div>
+        </div>
+        <button id="generateBtn">Generate Password</button>
+        <div id="message">Copied to clipboard!</div>
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const lengthInput = document.getElementById('length');
+        const uppercaseCheckbox = document.getElementById('uppercase');
+        const lowercaseCheckbox = document.getElementById('lowercase');
+        const numbersCheckbox = document.getElementById('numbers');
+        const symbolsCheckbox = document.getElementById('symbols');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const message = document.getElementById('message');
+
+        const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+        const numberChars = '0123456789';
+        const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+        function generatePassword() {
+            let chars = '';
+            if (uppercaseCheckbox.checked) chars += uppercaseChars;
+            if (lowercaseCheckbox.checked) chars += lowercaseChars;
+            if (numbersCheckbox.checked) chars += numberChars;
+            if (symbolsCheckbox.checked) chars += symbolChars;
+
+            if (chars === '') {
+                alert('Please select at least one character type!');
+                return;
+            }
+
+            let length = parseInt(lengthInput.value);
+            if (length < 8 || length > 50 || isNaN(length)) {
+                alert('Please enter a length between 8 and 50');
+                return;
+            }
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * chars.length);
+                password += chars[randomIndex];
+            }
+
+            passwordInput.value = password;
+        }
+
+        function copyToClipboard() {
+            if (passwordInput.value === 'Click Generate!') {
+                alert('Generate a password first!');
+                return;
+            }
+            passwordInput.select();
+            navigator.clipboard.writeText(passwordInput.value)
+                .then(() => {
+                    message.style.display = 'block';
+                    setTimeout(() => {
+                        message.style.display = 'none';
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+        }
+
+        generateBtn.addEventListener('click', generatePassword);
+        copyBtn.addEventListener('click', copyToClipboard);
+    </script>
+</body>
+</html>

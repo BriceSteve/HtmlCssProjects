@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button{
+            background: rgb(35, 35, 172);
+            padding: 19px 25px;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 19px;
+            border: 0;
+            cursor: pointer;
+            transition: transform 1000ms;
+        }
+        button:hover{
+            transform: translateY(-10px);
+            transition: transform 250ms;
+ }
+    button.party-time{
+        animation: animate 2000ms infinite;
+    }
+  @keyframes animate {
+     0%{
+        background: red;
+     }
+     20%{
+        background: orange;
+     }
+     40%{
+        background: green;
+     }
+     60%{
+        background: blue;
+     }
+     80%{
+        background: rgb(47, 48, 48);
+     }
+     100%{
+        background: purple;
+     }
+  }
+  div{
+    background: red;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%);
+  }
+    </style>
+</head>
+<body>
+    <div class="div"></div>
+    <button>Click me!</button>
+    <script>
+        const btn = document.querySelector('button')
+        const div = document.querySelector('div')
+        btn.addEventListener("click", () => {
+            btn.classList.toggle('party-time')
+        })
+        let x =0, y = 0;
+        setInterval(() => {
+            x = Math.random(7)
+            y = Math.random(9)
+            
+            console.log(x, y);
+            div.style.transform = `translate(${x}px,${y}px)`;
+        }, 1000) 
+        
+    </script>
+</body>
+</html>

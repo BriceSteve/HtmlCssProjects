@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="ToDo2.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="newtask">
+            <input type="text" placeholder="Task to be done...">
+            <button id="push">Add</button>
+        </div>
+        <div id="tasks"></div>
+    </div>
+    <script>
+        const button = document.querySelector('#push')
+        const input = document.querySelector('input')
+        const tasks = document.querySelector('#tasks')
+
+        button.addEventListener("click", (e) => {
+            if (input.value.length === 0) {
+                input.placeholder = "Something must be write..."
+
+            } else {
+                tasks.innerHTML += `<div class= "task">
+                       <span id="taskname"></span>
+                         ${input.value} 
+                       <button   class="delete">del</button>
+
+                       </div> `
+
+                let currentTask = document.querySelectorAll(".delete"); /*
+                for (let i = 0; i < currentTask.length; i++) {
+                    currentTask[i].onclick = function () {
+                        this.parentNode.remove()
+                    }
+                } */
+                currentTask.forEach((task, index) => {
+                    task.addEventListener("click", (e) => {
+                        (e.currentTarget).parentNode.remove()
+
+                    })
+                })
+
+
+
+                //on peut utiliser e.currentTarget pour faire reference a this
+
+               
+                
+
+            }
+
+
+
+
+        }
+    )
+
+
+    </script>
+</body>
+
+</html>

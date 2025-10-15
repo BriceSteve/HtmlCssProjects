@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ccc;
+      }
+      th {
+        background: #000;
+        color: #fff;
+      }
+      tr:nth-child(2n) {
+        background: #eee;
+      }
+      @media only screen and (width <= 700px) {
+        table.table-responsive,
+        .table-responsive thead,
+        .table-responsive tbody,
+        .table-responsive tr,
+        .table-responsive th,
+        .table-responsive td {
+          display: block;
+        }
+        .table-responsive thead {
+          display: none;
+        }
+        .table-responsive td {
+          padding-left: 150px;
+          position: relative;
+          background: #fff;
+          margin-top: -1px;
+        }
+        .table-responsive td:nth-child(2n) {
+          background: #eee;
+        }
+        .table-responsive td::before {
+          content: attr(data-label);
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 130px;
+          bottom: 0;
+          background: #000;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          font-weight: bold;
+        }
+        .table-responsive tr {
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <table class="table-responsive">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>ville</th>
+          <th>Tour 1</th>
+          <th>Tour 2</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Jean Mark</td>
+          <td>Montpellier</td>
+          <td>58min 40s</td>
+          <td>1h23 58min 40s</td>
+          <td>2eme</td>
+        </tr>
+        <tr>
+          <td>Marie</td>
+          <td>Montpellier</td>
+          <td>1h23 58min 40s</td>
+          <td>58min 40s</td>
+          <td>3eme</td>
+        </tr>
+        <tr>
+          <td>andre</td>
+          <td>Montpellier</td>
+          <td>58min 40s</td>
+          <td>1h43 52min 20s</td>
+          <td>4eme</td>
+        </tr>
+        <tr>
+          <td>Ter Stegen</td>
+          <td>Montpellier</td>
+          <td>28min 40s</td>
+          <td>52min 20s</td>
+          <td>1er</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>ville</th>
+          <th>Tour 1</th>
+          <th>Tour 2</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Jean Mark</td>
+          <td>Montpellier</td>
+          <td>58min 40s</td>
+          <td>1h23 58min 40s</td>
+          <td>2eme</td>
+        </tr>
+        <tr>
+          <td>Marie</td>
+          <td>Montpellier</td>
+          <td>1h23 58min 40s</td>
+          <td>58min 40s</td>
+          <td>3eme</td>
+        </tr>
+        <tr>
+          <td>andre</td>
+          <td>Montpellier</td>
+          <td>58min 40s</td>
+          <td>1h43 52min 20s</td>
+          <td>4eme</td>
+        </tr>
+        <tr>
+          <td>Ter Stegen</td>
+          <td>Montpellier</td>
+          <td>28min 40s</td>
+          <td>52min 20s</td>
+          <td>1er</td>
+        </tr>
+      </tbody>
+    </table>
+    <script>
+      /* le but du script est de mettre, chaque valeur de datta atrribute a leur valeur*/
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".table-responsive").forEach((table) => {
+          let labels = [];
+          table.querySelectorAll("th").forEach((th) => {
+            labels.push(th.innerText);
+          });
+          let j = 0;
+          table.querySelectorAll("td").forEach((td, i) => {
+            if (j == 5) {
+              j = 0;
+            }
+            console.log(j);
+
+            td.setAttribute("data-label", labels[j++]);
+            
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

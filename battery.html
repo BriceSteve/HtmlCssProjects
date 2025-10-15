@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="battery.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <section class="section">
+        <div class="boite">
+            <div class="text">
+                <h3>Niveau de batterie de votre Ordinateur</h3>
+                <div class="batterie">
+                    <div class="niveau">
+                        <div class="pourcentage"></div>
+                    </div>
+                </div>
+                <div class="pourcent"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Code JavaScript -->
+    <script>
+        const pourcentage = document.querySelector('.pourcentage')
+        const pourcent = document.querySelector('.pourcent')
+        
+        navigator.getBattery().then((battery) => {
+            let Calculbattery = battery.level * 100 + "%"
+            pourcentage.style.height = Calculbattery;
+            pourcent.innerHTML = Calculbattery
+        })
+
+    </script>
+</body>
+
+</html>

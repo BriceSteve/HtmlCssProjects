@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+      }
+      .one {
+        background: #b1f8f2;
+      }
+      .two {
+        background: #fffc99;
+      }
+      .three {
+        background: #eafdcf;
+      }
+      .four {
+        background: #8e8358;
+      }
+      .blocHorizontal {
+        display: flex;
+        flex-direction: row;
+        width: 400vw;
+        transform: rotate(90deg) translateY(-100vh);
+        transform-origin: top left;
+      }
+      .container {
+        width: 100vh;
+        height: 100vw;
+        transform: rotate(-90deg) translateX(-100vh);
+        transform-origin: top left;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="blocHorizontal">
+        <div class="slide one">One</div>
+        <div class="slide two">Two</div>
+        <div class="slide three">Three</div>
+        <div class="slide four">Four</div>
+      </div>
+    </div>
+    <script>
+      //local stoorage expire si on supprime l'historique, 10Mb max
+      localStorage.setItem("blue", "red");
+      localStorage.removeItem("blue");
+
+      //session storage, se supprime a la fin d'une session(soit 30 minutes soit lorsque l'on quitte un site)
+      sessionStorage.setItem('blue', 'red')
+      sessionStorage.removeItem('blue');
+
+      //Les cookies expirer quand on le souhaite, de base a la fin de session
+      //4Kb Max
+      document.cookie = `voiture=audi;expires=${new Date(2020, 11, 17).toUTCString()}`
+    </script>
+  </body>
+</html>

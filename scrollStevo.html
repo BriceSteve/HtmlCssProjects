@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #161616;
+      }
+      .container {
+        max-width: 700px;
+        min-width: 300px;
+        display: grid;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+      .container .item {
+        height: 100px;
+        max-width: 200px;
+        background: crimson;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+    </div>
+    <script>
+      const container = document.querySelector(".container");
+      /*scrollHeight nous donne la hauteur total d'element meme si celle si est a zero dans le css*/
+
+      window.addEventListener("scroll", () => {
+        const { scrollHeight, scrollTop, clientHeight } =
+          document.documentElement;
+        if (scrollHeight == scrollTop + clientHeight) {
+          console.log("j'ai attent le bas");
+          addArticles(10);
+        }
+      });
+
+      const addArticles = (index) => {
+        for (let i = 0; i < index; i++) {
+          const item = document.createElement("div");
+          item.classList.add("item");
+          container.append(item);
+        }
+      };
+    </script>
+  </body>
+</html>

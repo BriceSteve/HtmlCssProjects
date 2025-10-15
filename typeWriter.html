@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #222;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #586be4;
+            font-size: 45px;
+            font-family: basedone;
+            word-spacing: 3px;
+        }
+
+        .container {
+            width: 400px;
+            height: 300px;
+            text-align: center;
+            
+        }
+
+        .prev{
+           color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="prev">je suis</h1>
+        <h1 class="text"></h1>
+    </div>
+    <script>
+        const title = document.querySelector('.text');
+        let words = ["Beau", "Mignon", "Callin"]; // Liste de mots
+        let currentWordIndex = 0; // Index du mot actuel
+
+        function typeWriter(word, index) {
+            if (index < word.length) {
+                setTimeout(() => {
+                    title.textContent += `${word[index]}`; // Ajouter la lettre suivante
+                    typeWriter(word, index + 1); // Passer à la lettre suivante
+                }, 300);
+            } else {
+                // Animation terminée pour ce mot, passer au mot suivant après un délai
+                setTimeout(() => {
+                    currentWordIndex = (currentWordIndex + 1) % words.length; // Passer au mot suivant (boucler si nécessaire)
+                    title.textContent = ""; // Effacer le contenu de l'élément <h1>
+                    typeWriter(words[currentWordIndex], 0); // Commencer l'animation pour le mot suivant
+                }, 1000); // Délai avant de passer au mot suivant
+            }
+        }
+
+        // Démarrer l'animation après un délai initial
+        setTimeout(() => {
+            typeWriter(words[currentWordIndex], 0);
+        }, 500);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="six1.css">
+</head>
+<body>
+    
+        <div class="container-img">
+            <div class="box">
+                <img src="image/bgFree.jpg" alt="salut moi">
+            </div>
+            <div class="container-display">
+               <div class="hide">
+                <img alt="">
+                <h2 class="text"></h2>
+                <div class="supp">+</div>
+               </div>
+            </div>
+           </div>
+    
+  <script>
+    const img = document.querySelector('.box img')
+    const containerDisplay = document.querySelector('.container-display');
+    const text = containerDisplay.querySelector(".hide h2");
+    const imgro = containerDisplay.querySelector('.hide img')
+    const supp = containerDisplay.querySelector('.hide .supp')
+
+    console.log(img,containerDisplay,text,imgro,supp);
+
+    
+    img.addEventListener("click", () =>{
+         containerDisplay.style.display = "block";
+         imgro.src = img.src;
+         text.textContent = img.alt;
+    })
+    supp.addEventListener("click", (e) => {
+         ((e.currentTarget).parentElement).parentElement.style.display = "none";
+          
+        
+    })
+  </script>
+</body>
+</html>

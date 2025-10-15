@@ -1,0 +1,56 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #000;
+    color: #eee;
+}
+.container {
+    height: 100vh;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+}
+
+.container p{
+    padding: 0.5em;
+    font-weight: bold;
+    letter-spacing:0.2em;
+    text-align:center;
+    overflow: hidden;
+}
+
+.container p span.typed-text{
+    font-size: normal;
+    color: #dd7732;
+}
+.container span.cursor{
+    display: inline-block;
+    background: #ccc;
+    margin-left: 0.1rem;
+    width: 3px;
+    animation: blink 1s infinite;
+}
+.container  p span.cursor.typing{
+    animation: none;
+}
+@keyframes blink {
+    0%{
+        background: #ccc;
+    }
+    45%{
+        background: #ccc;
+    }
+    50%{
+        background: transparent;
+    }
+    99%{
+        background: transparent;
+    }
+    100%{
+        background: #ccc;
+    }
+}

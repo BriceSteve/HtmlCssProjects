@@ -1,0 +1,402 @@
+App.js
+
+import { useState } from 'react';
+import { initialTodos, createTodo } from './todos.js';
+
+export default function TodoList() {
+  const [todos, setTodos] = useState(initialTodos);
+  const [showActive, setShowActive] = useState(false);
+  const activeTodos = todos.filter(todo => !todo.completed);
+  const visibleTodos = showActive ? activeTodos : todos;
+
+  return (
+    <>
+      <label>
+        <input
+          type="checkbox"
+          checked={showActive}
+          onChange={e => setShowActive(e.target.checked)}
+        />
+        Seulement les tâches à faire
+      </label>
+      <NewTodo onAdd={newTodo => setTodos([...todos, newTodo])} />
+      <ul>
+        {visibleTodos.map(todo => (
+          <li key={todo.id}>
+            {todo.completed ? <s>{todo.text}</s> : todo.text}
+          </li>
+        ))}
+      </ul>
+      <footer>
+        {activeTodos.length} tâches à faire
+      </footer>
+    </>
+  );
+}
+
+function NewTodo({ onAdd }) {
+  const [text, setText] = useState('');
+
+  function handleAddClick() {
+    setText('');
+    onAdd(createTodo(text));
+  }
+
+  return (
+    <>
+      <input value={text} onChange={e => setText(e.target.value)} />
+      <button onClick={handleAddClick}>
+        Ajouter
+      </button>
+    </>
+  );
+}
+
+
+ToDo.js
+
+let nextId = 0;
+
+export function createTodo(text, completed = false) {
+  return {
+    id: nextId++,
+    text,
+    completed
+  };
+}
+
+export const initialTodos = [
+  createTodo('Acheter des pommes', true),
+  createTodo('Acheter des oranges', true),
+  createTodo('Acheter des carottes'),
+];
+
+
+
+// UN autre Tp
+
+import { useState } from 'react';
+
+function FilterableProductTable({ products }) {
+  const [filterText, setFilterText] = useState('');
+  const [inStockOnly, setInStockOnly] = useState(false);
+
+  return (
+    <div>
+      <SearchBar
+        filterText={filterText}
+        inStockOnly={inStockOnly}
+        onFilterTextChange={setFilterText}
+        onInStockOnlyChange={setInStockOnly} />
+      <ProductTable
+        products={products}
+        filterText={filterText}
+        inStockOnly={inStockOnly} />
+    </div>
+  );
+}
+
+function ProductCategoryRow({ category }) {
+  return (
+    <tr>
+      <th colSpan="2">
+        {category}
+      </th>
+    </tr>
+  );
+}
+
+function ProductRow({ product }) {
+  const name = product.stocked ? product.name :
+    <span style={{ color: 'red' }}>
+      {product.name}
+    </span>;
+
+  return (
+    <tr>
+      <td>{name}</td>
+      <td>{product.price}</td>
+    </tr>
+  );
+}
+
+function ProductTable({ products, filterText, inStockOnly }) {
+  const rows = [];
+  let lastCategory = null;
+
+  products.forEach((product) => {
+    if (
+      product.name.toLowerCase().indexOf(
+        filterText.toLowerCase()
+      ) === -1
+    ) {
+      return;
+    }
+    if (inStockOnly && !product.stocked) {
+      return;
+    }
+    if (product.category !== lastCategory) {
+      rows.push(
+        <ProductCategoryRow
+          category={product.category}
+          key={product.category} />
+      );
+    }
+    rows.push(
+      <ProductRow
+        product={product}
+        key={product.name} />
+    );
+    lastCategory = product.category;
+  });
+
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prix</th>
+        </tr>
+      </thead>
+      <tbody>{rows}</tbody>
+    </table>
+  );
+}
+
+function SearchBar({
+  filterText,
+  inStockOnly,
+  onFilterTextChange,
+  onInStockOnlyChange
+}) {
+  return (
+    <form>
+      <input
+        type="text"
+        value={filterText} placeholder="Recherche..."
+        onChange={(e) => onFilterTextChange(e.target.value)} />
+      <label>
+        <input
+          type="checkbox"
+          checked={inStockOnly}
+          onChange={(e) => onInStockOnlyChange(e.target.checked)} />
+        {' '}
+        N’afficher que les produits en stock
+      </label>
+    </form>
+  );
+}
+
+const PRODUCTS = [
+  { category: "Fruits", price: "1 €", stocked: true, name: "Pomme" },
+  { category: "Fruits", price: "1 €", stocked: true, name: "Fruit du dragon" },
+  { category: "Fruits", price: "2 €", stocked: false, name: "Fruit de la passion" },
+  { category: "Légumes", price: "2 €", stocked: true, name: "Épinard" },
+  { category: "Légumes", price: "4 €", stocked: false, name: "Citrouille" },
+  { category: "Légumes", price: "1 €", stocked: true, name: "Petits pois" }
+];
+
+export default function App() {
+  return <FilterableProductTable products={PRODUCTS} />;
+}
+
+
+//Tp(2)
+import { useState } from 'react';
+
+const initialItems = [
+  { title: 'bretzels', id: 0 },
+  { title: 'algues croustillantes', id: 1 },
+  { title: 'paquet de princes', id: 2 },
+];
+
+export default function Menu() {
+  const [items, setItems] = useState(initialItems);
+  const [selectedId, setSelectedId] = useState(0);
+
+  const selectedItem = items.find(item =>
+    item.id === selectedId
+  );
+
+  function handleItemChange(id, e) {
+    setItems(items.map(item => {
+      if (item.id === id) {
+        return {
+          ...item,
+          title: e.target.value,
+        };
+      } else {
+        return item;
+      }
+    }));
+  }
+
+  return (
+    <>
+      <h2>Quel est votre goûter de voyage ?</h2>
+      <ul>
+        {items.map((item, index) => (
+          <li key={item.id}>
+            <input
+              value={item.title}
+              onChange={e => {
+                handleItemChange(item.id, e)
+              }}
+            />
+            {' '}
+            <button onClick={() => {
+              setSelectedId(item.id);
+            }}>Choisissez</button>
+          </li>
+        ))}
+      </ul>
+      <p>Vous avez choisi {selectedItem.title}.</p>
+    </>
+  );
+}
+
+
+
+
+//Bonne pratique dans la gestion des etats avec React js 
+
+La gestion des états avec `useState` dans React est l'une des opérations les plus courantes et importantes. Cependant, une mauvaise gestion de cet état peut conduire à des comportements inattendus et des difficultés de maintenance. Voici les bonnes pratiques et les choses à éviter spécifiquement avec `useState`.
+
+### Bonnes pratiques avec `useState`
+
+1. **Ne jamais muter l'état directement :**
+   - L'une des erreurs les plus courantes est de modifier l'état directement, par exemple en manipulant un tableau ou un objet sans utiliser `setState`.
+   - **Bon exemple :**
+     ```js
+     const [items, setItems] = useState([]);
+     setItems([...items, newItem]); // Crée une nouvelle copie du tableau
+     ```
+   - **Mauvais exemple :**
+     ```js
+     items.push(newItem); // Mutation directe de l'état
+     setItems(items); // Provoque un re-rendu, mais ce n'est pas la bonne façon
+     ```
+
+2. **Utiliser des valeurs de mise à jour basée sur l'état précédent :**
+   - Si l’état dépend de sa valeur précédente, utilisez la fonction de mise à jour de l’état qui prend une fonction, pour garantir que vous obtenez la valeur la plus récente.
+   - **Bon exemple :**
+     ```js
+     setCount(prevCount => prevCount + 1); // Utilisation de la valeur précédente
+     ```
+   - Cela permet d'éviter des problèmes quand l'état change rapidement, comme dans les événements ou les appels asynchrones.
+
+3. **Groupes d’états liés :**
+   - Lorsque vous avez plusieurs états qui sont liés, il est souvent plus logique de les combiner dans un objet ou un tableau afin de mieux structurer vos données et éviter des mises à jour excessives.
+   - **Bon exemple :**
+     ```js
+     const [formState, setFormState] = useState({ name: '', age: 0 });
+     const handleChange = (e) => {
+       const { name, value } = e.target;
+       setFormState(prevState => ({ ...prevState, [name]: value }));
+     };
+     ```
+   - **Mauvais exemple :**
+     Si vous avez plusieurs états distincts comme `name`, `age`, etc., au lieu de les gérer séparément dans plusieurs appels `useState`, cela peut conduire à des rendus inutiles ou redondants.
+
+4. **Utiliser des états primitifs pour des valeurs simples :**
+   - `useState` est parfait pour des valeurs simples comme des chaînes, des nombres, ou des booléens.
+   - Si votre état est simple, préférez un `useState` de type primitif.
+   - **Bon exemple :**
+     ```js
+     const [isOpen, setIsOpen] = useState(false);
+     ```
+   - Cela permet de simplifier votre code et évite de trop complexifier la gestion de l'état.
+
+5. **Optimiser les mises à jour d'état avec des conditions :**
+   - Si vous mettez à jour l'état en fonction de certaines conditions, assurez-vous de vérifier si la nouvelle valeur est différente de l’ancienne avant de mettre à jour l’état, cela réduit les rendus inutiles.
+   - **Bon exemple :**
+     ```js
+     const [count, setCount] = useState(0);
+     const increment = () => {
+       setCount(prevCount => (prevCount !== 10 ? prevCount + 1 : prevCount));
+     };
+     ```
+
+6. **Faire attention aux appels de `setState` multiples dans un même cycle de rendu :**
+   - React est asynchrone, et appeler plusieurs fois `setState` peut entraîner des rendus supplémentaires ou des comportements inattendus.
+   - React regroupe les mises à jour d'état dans un seul rendu. Si vous devez effectuer plusieurs mises à jour d'état liées entre elles, utilisez la fonction de mise à jour qui prend une valeur précédente (comme mentionné plus tôt).
+   - **Bon exemple :**
+     ```js
+     setState(prevState => ({
+       ...prevState,
+       count: prevState.count + 1,
+       isUpdated: true,
+     }));
+     ```
+
+### Choses à ne pas faire avec `useState`
+
+1. **Ne pas utiliser `useState` pour des calculs dérivés :**
+   - Si vous avez un état qui est dérivé d’un autre, comme la multiplication d'une valeur par un facteur constant, ne le stockez pas dans un autre état, car cela ajoutera une duplication inutile.
+   - **Mauvais exemple :**
+     ```js
+     const [factor, setFactor] = useState(10);
+     const [multiplied, setMultiplied] = useState(factor * 2); // Calcul dérivé
+     ```
+   - **Solution alternative :**
+     Utilisez `useMemo` pour calculer cette valeur dérivée au lieu d’ajouter un nouvel état.
+     ```js
+     const multiplied = useMemo(() => factor * 2, [factor]);
+     ```
+
+2. **Ne pas utiliser `useState` pour gérer des valeurs complexes sans raison :**
+   - Si vous avez un objet ou un tableau complexe, utilisez un gestionnaire d’état comme `useReducer` ou bien une structure plus évoluée si votre logique d’état devient trop complexe.
+   - **Mauvais exemple :**
+     Si vous avez un grand objet avec de multiples propriétés qui peuvent changer indépendamment, `useState` peut devenir difficile à gérer.
+   - **Solution alternative :**
+     Utilisez `useReducer` pour mieux gérer les actions complexes.
+     ```js
+     const [state, dispatch] = useReducer(reducer, initialState);
+     ```
+
+3. **Ne pas appeler `setState` dans des fonctions asynchrones sans gestion adéquate :**
+   - Appeler `setState` dans une fonction asynchrone sans gestion adéquate peut entraîner des erreurs, car `setState` peut être exécuté avant la fin de l’asynchrone, ce qui entraîne des comportements inattendus.
+   - **Mauvais exemple :**
+     ```js
+     const fetchData = async () => {
+       const data = await fetch('/api/data');
+       setData(data); // Potentiellement une mise à jour de l’état qui peut se produire après un autre appel
+     };
+     ```
+   - **Solution alternative :**
+     Utilisez un nettoyage ou un drapeau d'annulation pour gérer les appels asynchrones afin de ne pas essayer de mettre à jour l'état après que le composant ait été démonté ou que l'appel précédent soit obsolète.
+
+4. **Ne pas ignorer l’asynchronisme de `setState` :**
+   - `setState` est asynchrone, donc ne vous attendez pas à ce que l’état soit mis à jour immédiatement après un appel `setState`. Ne l’utilisez pas pour des opérations qui dépendent de l’état immédiatement après la mise à jour.
+   - **Mauvais exemple :**
+     ```js
+     setCount(count + 1); // Attendre immédiatement que count soit mis à jour
+     console.log(count); // Cela affichera l'ancien état
+     ```
+   - **Solution alternative :**
+     Utilisez le retour de la fonction de mise à jour si vous avez besoin de travailler avec l'état mis à jour.
+     ```js
+     setCount(prevCount => {
+       const newCount = prevCount + 1;
+       console.log(newCount);
+       return newCount;
+     });
+     ```
+
+5. **Ne pas utiliser `useState` de manière excessive pour des valeurs simples :**
+   - Si vous n’avez qu’une valeur booléenne ou numérique, il est inutile de déclarer un état pour chaque petite condition. Un seul état peut suffire.
+   - **Mauvais exemple :**
+     Déclarer plusieurs états pour chaque condition simple, par exemple un état pour chaque champ de formulaire.
+
+### Conclusion
+
+L’utilisation de `useState` est essentielle pour gérer l’état local dans les composants React. Suivre ces bonnes pratiques vous permettra d’écrire un code plus clair, plus performant et plus facile à maintenir. Évitez les pièges courants, comme la mutation directe de l’état ou l’utilisation de `useState` de manière inappropriée pour des calculs dérivés ou des états complexes.
+
+
+Si deux variables d’état sont toujours mises à jour ensemble, envisagez de les fusionner en une seule.
+Choisissez soigneusement vos variables d’état pour éviter de créer des états « impossibles ».
+Structurez votre état de manière à réduire les risques d’erreur lors de sa mise à jour.
+Evitez les états dupliqués et redondants afin de ne pas avoir à les synchroniser.
+Ne mettez pas de props dans un état à moins que vous ne vouliez spécifiquement empêcher les mises à jour.
+Pour les interactions telles que la sélection d’élément, conservez l’ID ou l’index dans l’état au lieu de référencer l’objet lui-même.
+Si la mise à jour d’un état profondément imbriqué est compliquée, essayez de l’aplatir.

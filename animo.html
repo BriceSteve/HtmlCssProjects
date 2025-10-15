@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="animo.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- <div class="card">
+        78
+    </div> -->
+  <div class="box">
+    <span style="--i:1"><img src="image/giraffe.jpg" alt=""></span>
+    <span style="--i:2"><img src="image/image8.jpg" alt=""></span>
+    <span style="--i:3"><img src="image/image5.jpg" alt=""></span>
+    <span style="--i:4"><img src="image/image7.jpg" alt=""></span>
+    <span style="--i:5"><img src="image/image8.jpg" alt=""></span>
+    <span style="--i:6"><img src="image/nartutoTeam.jpg" alt=""></span>
+    <span style="--i:7"><img src="image/images11.jpg" alt=""></span>
+    <span style="--i:8"><img src="image/images10.jpg" alt=""></span>
+
+  </div>
+  <script>
+    let box = document.querySelector(".box")
+
+    window.onmousemove = (e) => {
+      let x = e.clientX/3;
+      let a = 1000;
+      let b = 
+      /*
+      box.style.transform = "perpective(1000px) rotateY(" + x + "deg)"; */
+      box.style.transform = `perspective(1000px)
+         rotateY(${x}deg)`;
+
+    }
+  </script>
+</body>
+
+</html>
